@@ -3,50 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slime Climb Studio</title>
+<title>Slime Climb Studio · Jeux mobiles</title>
+<meta name="description" content="Slime Climb, Slime Rush et Slime Race : les jeux mobiles de slimes de Slime Climb Studio. Deviens testeur gratuitement !">
+<meta property="og:title" content="Slime Climb Studio">
+<meta property="og:description" content="Jeux mobiles de slimes · Deviens testeur Android gratuitement">
+<meta property="og:image" content="https://slimeclimbstudio.github.io/slime-race/icon.png">
+<meta name="theme-color" content="#6b4dff">
+<link rel="icon" href="studio.png">
 <style>
-  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, sans-serif; color: #1b1440; background: linear-gradient(180deg, #7b5cff, #ff9fd0) fixed; min-height: 100vh; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 18px 60px; text-align: center; }
-  h1 { font: 900 44px ui-rounded, system-ui, sans-serif; color: #fff; -webkit-text-stroke: 2px #1b1440; paint-order: stroke fill; margin: 0 0 6px; }
-  p.sub { color: #fff; font-weight: 700; margin: 0 0 30px; }
-  .games { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .game { background: #fff; border: 3px solid #1b1440; border-radius: 22px; box-shadow: 0 6px 0 #1b1440; padding: 20px; }
-  .game img { width: 110px; height: 110px; border-radius: 24px; border: 3px solid #1b1440; }
-  .game h2 { margin: 10px 0 4px; } .game a { color: #5b3fd8; font-weight: 700; }
-  .test { background: #fff; border: 3px solid #1b1440; border-radius: 22px; box-shadow: 0 6px 0 #1b1440; padding: 20px 22px; margin: 0 0 26px; text-align: left; }
-  .test h2 { margin: 0 0 6px; text-align: center; } .test ol { padding-left: 22px; margin: 10px 0; } .test li { margin: 8px 0; }
-  .btn { display: inline-block; background: #ffd23f; color: #1b1440 !important; text-decoration: none; font-weight: 800; border: 3px solid #1b1440; border-radius: 14px; box-shadow: 0 4px 0 #1b1440; padding: 8px 14px; margin: 4px 4px 4px 0; }
-  .note { font-size: 15px; color: #5a4f8a; } .soon { opacity: .55; pointer-events: none; }
-  footer { margin-top: 30px; color: #fff; font-weight: 700; } footer a { color: #fff; }
+  :root { --ink: #1b1440; --violet: #6b4dff; --pink: #ff8fca; --yellow: #ffd23f; --green: #3ee06a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); min-height: 100vh; overflow-x: hidden;
+    background: linear-gradient(135deg, #5b3fff, #8f5cff 30%, #ff8fca 65%, #ffb36b);
+    background-size: 300% 300%; animation: bg 18s ease-in-out infinite; }
+  @keyframes bg { 0%,100% { background-position: 0% 30%; } 50% { background-position: 100% 70%; } }
+
+  /* Bulles de slime qui flottent en fond */
+  .blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .blob { position: absolute; bottom: -120px; border-radius: 50% 50% 46% 54% / 60% 60% 40% 40%; opacity: .35; filter: blur(.5px);
+    animation: rise linear infinite; }
+  .blob::after { content: ""; position: absolute; top: 18%; left: 22%; width: 26%; height: 18%; border-radius: 50%; background: rgba(255,255,255,.7); }
+  @keyframes rise { 0% { transform: translateY(0) translateX(0) scale(1); } 50% { transform: translateY(-55vh) translateX(30px) scale(1.08); } 100% { transform: translateY(-115vh) translateX(-20px) scale(.95); } }
+
+  main { position: relative; z-index: 1; max-width: 1020px; margin: 0 auto; padding: 46px 18px 60px; text-align: center; }
+
+  /* En-tête */
+  .hero { margin-bottom: 34px; }
+  .logo { width: 128px; height: 128px; border-radius: 34px; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink), 0 18px 40px rgba(27,20,64,.35);
+    animation: squish 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes squish { 0%,100% { transform: translateY(0) scale(1,1); } 40% { transform: translateY(-14px) scale(.96,1.05); } 55% { transform: translateY(0) scale(1.08,.92); } 70% { transform: scale(.98,1.02); } }
+  h1 { font: 900 clamp(38px, 7vw, 64px)/1.05 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #fff; margin: 22px 0 8px;
+    -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 0 var(--ink); letter-spacing: .5px; }
+  h1 span { display: inline-block; animation: wave 2.6s ease-in-out infinite; }
+  @keyframes wave { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-10px); } }
+  .sub { color: #fff; font-weight: 800; margin: 0 0 22px; font-size: 19px; text-shadow: 0 2px 0 rgba(27,20,64,.35); }
+  .cta { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+  /* Boutons */
+  .btn { position: relative; overflow: hidden; display: inline-block; background: var(--yellow); color: var(--ink) !important; text-decoration: none; font-weight: 900;
+    border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); padding: 10px 18px; margin: 4px 4px 4px 0; transition: transform .15s, box-shadow .15s; }
+  .btn::before { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+    transform: skewX(-20deg); animation: shine 3.5s ease-in-out infinite; }
+  @keyframes shine { 0%,65% { left: -60%; } 100% { left: 130%; } }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+  .btn.green { background: var(--green); }
+  .btn.white { background: #fff; }
+
+  /* Cartes */
+  .card { background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 0 7px 0 var(--ink), 0 20px 40px rgba(27,20,64,.18); }
+  .games { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 34px; }
+  .game { padding: 26px 22px 24px; transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s; transform-style: preserve-3d; }
+  .game:hover { box-shadow: 0 12px 0 var(--ink), 0 28px 50px rgba(27,20,64,.28); }
+  .icon-wrap { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+  .icon-wrap::before { content: ""; position: absolute; inset: -14px; border-radius: 44px; background: conic-gradient(from 0deg, var(--yellow), var(--pink), var(--violet), var(--green), var(--yellow));
+    filter: blur(14px); opacity: .55; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .game img { position: relative; width: 150px; height: 150px; border-radius: 34px; border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); display: block; transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
+  .game:hover img { transform: scale(1.08) rotate(-4deg); }
+  .game h2 { margin: 16px 0 6px; font: 900 26px ui-rounded, system-ui, sans-serif; }
+  .game p { margin: 0 0 14px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 99px; border: 2px solid var(--ink); background: var(--green); margin-bottom: 4px; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .legal { font-size: 14px; color: #5b3fd8; font-weight: 700; }
+
+  /* Section testeur */
+  .test { padding: 28px 26px; margin: 0 auto 30px; text-align: left; max-width: 820px; }
+  .test h2 { margin: 0 0 8px; text-align: center; font: 900 30px ui-rounded, system-ui, sans-serif; }
+  .steps { list-style: none; padding: 0; margin: 18px 0 8px; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 14px 14px 14px 62px; margin: 10px 0; border-radius: 18px; background: #f4f0ff; }
+  .steps li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 900; color: #fff; background: var(--violet); border: 3px solid var(--ink); }
+  .note { font-size: 15px; color: #5a4f8a; }
+
+  footer { margin-top: 26px; color: #fff; font-weight: 800; text-shadow: 0 2px 0 rgba(27,20,64,.3); }
+  footer a { color: #fff; }
+
+  /* Apparition au défilement */
+  .reveal { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity .7s ease, transform .7s cubic-bezier(.2,1.2,.4,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
-<body><main>
-<h1>Slime Climb Studio</h1>
-<p class="sub">Jeux mobiles · Mobile games</p>
-<section class="test" id="testeur">
-  <h2>🧪 Deviens testeur · Become a tester</h2>
-  <p>Teste nos jeux gratuitement avant tout le monde ! Il faut un <b>téléphone Android</b> et un compte <b>Gmail</b>. Ouvre les liens dans <b>Chrome</b> (pas dans l’appli Facebook ou Instagram).</p>
-  <ol>
-    <li><b>Rejoins le groupe des testeurs</b> (bouton « Rejoindre le groupe ») :<br>
-      <a class="btn" href="https://groups.google.com/g/slimeclimbstudio-testers">1. Rejoindre le groupe</a></li>
-    <li><b>Deviens testeur</b> de chaque jeu (bouton « Devenir testeur »), puis installe-le depuis le Play Store :<br>
-      <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.game">Slime Climb</a>
-      <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.rush">Slime Rush</a>
-      <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.race">Slime Race 🆕</a></li>
-    <li><b>Garde les jeux installés 14 jours</b> et ouvre-les de temps en temps. Merci 💚</li>
-  </ol>
-  <p class="note">Le lien affiche une erreur ? Attends 10 minutes après avoir rejoint le groupe, puis réessaie. · English: join the group, tap “Become a tester” for each game, install it and keep it for 14 days. Thanks!</p>
-</section>
-<div class="games">
-  <div class="game"><img src="slime-climb/icon.png" alt="Slime Climb"><h2>Slime Climb</h2>
-    <p>Dévore les plus faibles, deviens le plus fort de la tour !</p>
-    <a href="slime-climb/">Confidentialité · Conditions · Mentions légales</a></div>
-  <div class="game"><img src="slime-rush/icon.png" alt="Slime Rush"><h2>Slime Rush</h2>
-    <p>Choisis les bonnes portes et écrase le boss avec ton armée de slimes !</p>
-    <a href="slime-rush/">Confidentialité · Conditions · Mentions légales</a></div>
-  <div class="game"><img src="slime-race/icon.png" alt="Slime Race"><h2>Slime Race</h2>
-    <p>Esquive les pièges, mange des fruits et franchis la ligne d’arrivée en premier !</p>
-    <a href="slime-race/">Confidentialité · Conditions · Mentions légales</a></div>
-</div>
-<footer>Contact : <a href="mailto:slimeclimb.contact@gmail.com">slimeclimb.contact@gmail.com</a></footer>
-</main></body></html>
+<body>
+<div class="blobs" aria-hidden="true"></div>
+<main>
+  <header class="hero">
+    <img class="logo" src="studio.png" alt="Slime Climb Studio">
+    <h1 id="title">Slime Climb Studio</h1>
+    <p class="sub">Jeux mobiles de slimes · Mobile slime games</p>
+    <div class="cta">
+      <a class="btn green" href="#testeur">🧪 Deviens testeur</a>
+      <a class="btn white" href="#jeux">🎮 Nos jeux</a>
+    </div>
+  </header>
+
+  <div class="games" id="jeux">
+    <div class="card game reveal">
+      <div class="icon-wrap"><img src="slime-race/icon.png" alt="Slime Race"></div>
+      <h2>Slime Race</h2>
+      <span class="tag">🆕 NOUVEAU</span>
+      <p>Esquive les pièges, mange des fruits et franchis la ligne d’arrivée en premier !</p>
+      <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.race">Tester sur Android</a>
+      <p class="legal"><a class="legal" href="slime-race/">Confidentialité · Conditions · Mentions légales</a></p>
+    </div>
+    <div class="card game reveal">
+      <div class="icon-wrap"><img src="slime-rush/icon.png" alt="Slime Rush"></div>
+      <h2>Slime Rush</h2>
+      <p>Choisis les bonnes portes et écrase le boss avec ton armée de slimes !</p>
+      <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.rush">Tester sur Android</a>
+      <p class="legal"><a class="legal" href="slime-rush/">Confidentialité · Conditions · Mentions légales</a></p>
+    </div>
+    <div class="card game reveal">
+      <div class="icon-wrap"><img src="slime-climb/icon.png" alt="Slime Climb"></div>
+      <h2>Slime Climb</h2>
+      <p>Dévore les plus faibles, deviens le plus fort de la tour !</p>
+      <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.game">Tester sur Android</a>
+      <p class="legal"><a class="legal" href="slime-climb/">Confidentialité · Conditions · Mentions légales</a></p>
+    </div>
+  </div>
+
+  <section class="card test reveal" id="testeur">
+    <h2>🧪 Deviens testeur · Become a tester</h2>
+    <p>Teste nos jeux gratuitement avant tout le monde ! Il faut un <b>téléphone Android</b> et un compte <b>Gmail</b>. Ouvre les liens dans <b>Chrome</b> (pas dans l’appli Facebook ou Instagram).</p>
+    <ol class="steps">
+      <li><b>Rejoins le groupe des testeurs</b> (bouton « Rejoindre le groupe ») :<br>
+        <a class="btn green" href="https://groups.google.com/g/slimeclimbstudio-testers">Rejoindre le groupe</a></li>
+      <li><b>Deviens testeur</b> de chaque jeu (bouton « Devenir testeur »), puis installe-le depuis le Play Store :<br>
+        <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.race">Slime Race 🆕</a>
+        <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.rush">Slime Rush</a>
+        <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.game">Slime Climb</a></li>
+      <li><b>Garde les jeux installés 14 jours</b> et ouvre-les de temps en temps. Merci 💚</li>
+    </ol>
+    <p class="note">Le lien affiche une erreur ? Attends 10 minutes après avoir rejoint le groupe, puis réessaie. · English: join the group, tap “Become a tester” for each game, install it and keep it for 14 days. Thanks!</p>
+  </section>
+
+  <footer>Contact : <a href="mailto:slimeclimb.contact@gmail.com">slimeclimb.contact@gmail.com</a></footer>
+</main>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Titre : chaque lettre saute à tour de rôle
+  const t = document.getElementById('title');
+  t.innerHTML = [...t.textContent].map((c, i) => c === ' ' ? ' ' : `<span style="animation-delay:${i * 0.08}s">${c}</span>`).join('');
+  // Bulles de slime en fond
+  if (!reduce) {
+    const colors = ['#3ee06a', '#ffd23f', '#ff6fb5', '#6fd3ff', '#b58cff'];
+    const box = document.querySelector('.blobs');
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('div'); const s = 40 + Math.random() * 90;
+      b.className = 'blob';
+      Object.assign(b.style, { width: s + 'px', height: s * .85 + 'px', left: Math.random() * 100 + 'vw', background: colors[i % colors.length],
+        animationDuration: 16 + Math.random() * 18 + 's', animationDelay: -Math.random() * 30 + 's' });
+      box.appendChild(b);
+    }
+  }
+  // Apparition des cartes au défilement
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.12 + 's'; io.observe(el); });
+  // Cartes qui s'inclinent sous la souris
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.game').forEach(c => {
+      c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`; });
+      c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+    });
+  }
+</script>
+</body>
+</html>
