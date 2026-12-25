@@ -6,7 +6,7 @@
 <title>Slime Climb Studio · Jeux mobiles</title>
 <meta name="description" content="Slime Race et Slime Rush : les jeux de Slime Climb Studio.">
 <meta property="og:title" content="Slime Climb Studio">
-<meta property="og:description" content="Jeux mobiles de slimes · Deviens testeur Android gratuitement">
+<meta property="og:description" content="Slime Race sur l’App Store · Jeux mobiles de slimes">
 <meta property="og:image" content="https://slimeclimbstudio.github.io/slime-race/icon.png?v=2">
 <meta name="theme-color" content="#6b4dff">
 <link rel="icon" href="studio.png?v=2">
@@ -33,7 +33,7 @@
   .logo { width: 128px; height: 128px; border-radius: 34px; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink), 0 18px 40px rgba(27,20,64,.35);
     animation: squish 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
   @keyframes squish { 0%,100% { transform: translateY(0) scale(1,1); } 40% { transform: translateY(-14px) scale(.96,1.05); } 55% { transform: translateY(0) scale(1.08,.92); } 70% { transform: scale(.98,1.02); } }
-  h1 { font: 900 clamp(38px, 7vw, 64px)/1.05 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #fff; margin: 22px 0 8px;
+  h1 { font: 900 clamp(24px, 8.4vw, 64px)/1.05 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #fff; margin: 22px 0 8px;
     -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 0 var(--ink); letter-spacing: .5px; }
   h1 span { display: inline-block; animation: wave 2.6s ease-in-out infinite; }
   @keyframes wave { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-10px); } }
@@ -50,6 +50,10 @@
   .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
   .btn.green { background: var(--green); }
   .btn.white { background: #fff; }
+  .btn.ios { background: var(--ink); color: #fff !important; }
+  .btn.ios::before { background: linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); }
+  .btn.big { font-size: clamp(15px, 5vw, 21px); padding: 14px clamp(12px, 4vw, 26px); border-color: #fff; margin: 0 0 14px; white-space: nowrap; }
+  .eu { font-size: 14px; font-weight: 700; color: #5a4f8a; }
 
   /* Cartes */
   .card { background: rgba(255,255,255,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 0 7px 0 var(--ink), 0 20px 40px rgba(27,20,64,.18); }
@@ -97,6 +101,7 @@
     <img class="logo" src="studio.png?v=2" alt="Slime Climb Studio">
     <h1 id="title">Slime Climb Studio</h1>
     <p class="sub">Jeux mobiles de slimes · Mobile slime games</p>
+    <div><a class="btn ios big" href="https://apps.apple.com/app/id6851212020">📱 Slime Race sur l’App Store</a></div>
     <div class="cta">
       <a class="btn green" href="#testeur">🧪 Deviens testeur</a>
       <a class="btn white" href="#jeux">🎮 Nos jeux</a>
@@ -109,7 +114,9 @@
       <h2>Slime Race</h2>
       <span class="tag">🆕 NOUVEAU</span>
       <p>Esquive les pièges, mange des fruits et franchis la ligne d’arrivée en premier !</p>
+      <a class="btn ios" href="https://apps.apple.com/app/id6851212020">📱 App Store (iPhone)</a>
       <a class="btn" href="https://play.google.com/apps/testing/com.slimeclimb.race">Tester sur Android</a>
+      <p class="eu">iPhone : bientôt en France et dans l’UE · Coming soon to the EU</p>
       <p class="legal"><a class="legal" href="slime-race/">Confidentialité · Conditions · Mentions légales</a></p>
     </div>
     <div class="card game reveal">
